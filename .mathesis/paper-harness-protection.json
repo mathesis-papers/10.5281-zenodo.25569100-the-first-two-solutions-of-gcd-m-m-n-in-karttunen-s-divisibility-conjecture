@@ -1,0 +1,48 @@
+{
+  "app_actor": 5732095,
+  "bootstrap_sha256": "9b316139d85fbc5a490db8390fb115ffc6faf4bb0067f1f6f68d16a9c4d2a8e2",
+  "branch": "main",
+  "repository": "mathesis-papers/10.5281-zenodo.25569100-the-first-two-solutions-of-gcd-m-m-n-in-karttunen-s-divisibility-conjecture",
+  "ruleset": {
+    "bypass_actors": [
+      {
+        "actor_id": 5732095,
+        "actor_type": "Integration",
+        "bypass_mode": "always"
+      },
+      {
+        "actor_id": 5,
+        "actor_type": "RepositoryRole",
+        "bypass_mode": "always"
+      }
+    ],
+    "conditions": {
+      "ref_name": {
+        "exclude": [],
+        "include": [
+          "~DEFAULT_BRANCH"
+        ]
+      }
+    },
+    "enforcement": "active",
+    "name": "Mathesis paper proof",
+    "rules": [
+      {
+        "parameters": {
+          "do_not_enforce_on_create": false,
+          "required_status_checks": [
+            {
+              "context": "Mathesis paper proof",
+              "integration_id": 15368
+            }
+          ],
+          "strict_required_status_checks_policy": true
+        },
+        "type": "required_status_checks"
+      }
+    ],
+    "target": "branch"
+  },
+  "schema": "mathesis.paper-harness-protection.v1",
+  "state": "create_attempted"
+}
