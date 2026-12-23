@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={The first two solutions of gcd(m, phi(m)) = n in Karttunen's divisibility conjecture - An extension of ishaanko's result},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Euler totient and OEIS A129598; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{The first two solutions of $\gcd(m,\varphi(m))=n$\\
+in Karttunen's divisibility conjecture\\
+\large An extension of ishaanko's result}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore; ChronoAI Pte Ltd, Singapore}
+\date{23 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+By classifying the positive solutions of $\gcd(m,\varphi(m))=n$ for Euler's totient $\varphi$, we extend
+ishaanko's divisibility result (29 November 2026, \cite{prior}, lines 108--307) on
+Karttunen's Conjecture~2 (OEIS A129598, revision~17, Comments).
+The least solution is $M=nb$, where $b=n/\gcd(n,\varphi(n))$,
+as recorded by LODA \cite{L} and Sequence Machine \cite{S}.
+For $n>1$ with an odd prime factor, the second solution is at least
+$2M+n$, with equality exactly when $2b+1$ is prime.
+For powers of two greater than one, the second solution is $3n$.
+\end{abstract}
+
+\section{The least positive solution}
+
+Let $\varphi$ denote Euler's totient and put $g(m)=\gcd(m,\varphi(m))$ for
+positive integers $m$. Bower's A050399 lists the least positive solution
+$M(n)$ of $g(m)=n$ \cite{B}. Karttunen states the following conjecture in A129598 \cite[Comments]{K}.
+\begin{quote}
+\textquotedblleft Conjecture 2: for all $n > 1$, $a(n)$ divides A050399$(n)$.\textquotedblright
+\end{quote}
+Here $a(n)$ is $n$ times the greatest prime factor of $2n$ \cite{K,T}.
+For $n>1$ this is $nP(n)$, where $P(n)$ is the greatest prime factor of
+$n$. At $n=1$ we have $a(1)=2$ and $M(1)=1$.
+
+Write $b(n)=n/g(n)$ for the reduced denominator of $\varphi(n)/n$
+\cite{V,W}. We prove $M(n)=n b(n)$ and $P(n)\mid b(n)$ for $n>1$, giving the
+asserted divisibility. The formula for $M(n)$ occurs in LODA code from March
+2021 \cite{L} and in a Sequence Machine record dated November 2021
+\cite{S}. These computations leave minimality to prove.
+In the proof of divisibility, ishaanko \cite{prior}
+removes all prime factors congruent to $1$ modulo $P(n)$ from a putative
+exception and adjusts the remaining exponents. We specify
+\emph{all} the primes of $m$ absent from $n$. Their product determines $m$
+uniquely and allows us to compare different solutions.
+
+The restriction to the least solution matters. For $n=2$ the first
+two solutions are $4$ and $6$, and only the first is divisible by $4$.
+This raises a question about spacing.
+How small can the next solution be once we introduce an extra prime?
+
+\section{Parametrization by the extra primes}
+
+Euler's product gives the identities \cite[pp.~2--3]{ELP}
+\[
+ \frac{\varphi(k)}{k}=\prod_{p\mid k,\ p\ {\rm prime}}\frac{p-1}{p},
+ \qquad g(k)=\frac{k}{b(k)}.
+\]
+Thus $b(k)$ depends only on the prime divisors of $k$.
+It is squarefree and divides $k$.
+
+\newpage
+\begin{theorem}\label{all}
+Let $n$ be a positive integer, let $\varphi$ be Euler's totient and put
+$b=n/\gcd(n,\varphi(n))$. Call a positive integer $r$ allowed if
+$\gcd(r,n\varphi(n)\varphi(r))=1$. The allowed integers correspond bijectively to the positive
+solutions of $\gcd(m,\varphi(m))=n$ by
+\begin{equation}\label{param}
+ m(r)=\frac{nbr}{\gcd(b,\varphi(r))}.
+\end{equation}
+The inverse sends $m$ to the product of the distinct primes dividing $m$
+but not $n$. If $s$ is a proper positive divisor of an allowed $r$, then
+$s$ is allowed and $m(s)<m(r)$.
+\end{theorem}
+
+\begin{proof}
+Suppose $g(m)=n$. Then $n\mid m$. Let $r$ be the product in the
+statement, with empty product $1$. Each prime $q\mid r$ divides $m$
+and cannot divide $\varphi(m)$, since otherwise $q\mid n$.
+Both $\varphi(n)$ and $\varphi(r)$ divide $\varphi(m)$ by the
+prime-power formula for the totient. Thus $r$ satisfies the stated
+coprimality condition.
+
+For any such $r$, write $\varphi(n)/n=c/b$ in lowest terms. Since
+$\gcd(n,r)=1$,
+\[
+ \frac{\varphi(nr)}{nr}=\frac{c\varphi(r)}{br}.
+\]
+The factor $r$ is coprime to the numerator, since $c\mid\varphi(n)$.
+As $\gcd(b,c)=1$, the reduced denominator is
+$b(nr)=br/\gcd(b,\varphi(r))$. The original $m$ has exactly the prime
+divisors of $nr$, so $m=n b(m)=n b(nr)$, proving necessity.
+
+Conversely, $m(r)$ in \eqref{param} is $nr$ times a divisor of $b$,
+and $b\mid n$. Hence $b(m(r))=b(nr)$ and $g(m(r))=n$.
+Also $r$ is squarefree, since $q^2\mid r$ would force $q\mid\varphi(r)$
+for any prime $q$. The product of the extra primes therefore recovers $r$.
+
+Finally, let $s\mid r$ with $s<r$. Since $\varphi(s)\mid\varphi(r)$,
+the coprimality condition passes to $s$. Write $r=st$ and
+$d=\gcd(b,\varphi(s))$. Squarefreeness gives $\varphi(r)=\varphi(s)\varphi(t)$,
+and $\varphi(s)/d$ is coprime to $b/d$. Consequently
+\[
+ \gcd(b,\varphi(r))=d\gcd(b/d,\varphi(t)),\qquad
+ \frac{m(r)}{m(s)}=\frac{t}{\gcd(b/d,\varphi(t))}>1.
+\]
+Indeed, $\varphi(t)<t$ for $t>1$.
+\end{proof}
+
+\begin{corollary}\label{first}
+For any positive integer $n$, the least positive $m$ with
+$\gcd(m,\varphi(m))=n$, where $\varphi$ is Euler's totient, is
+\[
+ M(n)=\frac{n^2}{\gcd(n,\varphi(n))}\le n^2.
+\]
+For $n>1$, $nP(n)\mid M(n)$, where $P(n)$ is the largest prime divisor of $n$.
+\end{corollary}
+\begin{proof}
+The parameter $1$ divides every other parameter, so $m(1)=nb(n)$
+is least. This gives Wilson's bound \cite[Comments]{B}.
+For $n>1$ the factor $P(n)$ survives in the denominator of Euler's
+product, since every numerator factor $p-1$ is smaller than $P(n)$
+\cite[Lemma~1(iv), p.~4]{ELP}. Hence $P(n)\mid b(n)$.
+\end{proof}
+
+\section{The second solution}
+
+\begin{corollary}\label{second}
+Let $n>1$ be an integer, let $\varphi$ denote Euler's totient and put
+$b=n/\gcd(n,\varphi(n))$. The second smallest positive solution $S(n)$
+of $\gcd(m,\varphi(m))=n$ exists and equals
+\[
+ S(n)=nb\min_{\substack{q\ {\rm prime}\\q\nmid n\varphi(n)}}
+               \frac{q}{\gcd(b,q-1)}.
+\]
+If $n$ is a power of two, then $S(n)=3n$. Otherwise
+$S(n)\ge n(2b+1)$, with equality if and only if $2b+1$ is prime.
+\end{corollary}
+\begin{proof}
+Every prime $q\nmid n\varphi(n)$ is allowed, and there are infinitely
+many such primes. Every composite allowed parameter has a prime divisor
+that gives a strictly smaller solution above the minimum, by
+Theorem~\ref{all}. This proves the formula.
+
+Each candidate $q$ is odd, since $2\mid n\varphi(n)$.
+For a power of two, $b=2$ and $\gcd(b,q-1)=2$,
+so the smallest allowed prime $q=3$ gives $3n$.
+Otherwise $n$ has an odd prime divisor, say $p$, so $p-1$ in Euler's
+product cancels any factor $2$ in the denominator. Thus $b$ is odd
+\cite[Comments]{V}. Put $d=\gcd(b,q-1)$. Since $d$ is odd, $2d\mid q-1$,
+and hence
+\[
+ \frac{bq}{d}\ge 2b+\frac{b}{d}\ge 2b+1.
+\]
+Equality forces $d=b$ and $q=2b+1$. Conversely, if $2b+1$ is prime,
+it exceeds $P(n)$ by Corollary~\ref{first}. All prime factors of
+$n\varphi(n)$ are at most $P(n)$ by the prime-power formula, so this
+prime is allowed and gives equality.
+\end{proof}
+
+For $n=45$ we have $\varphi(45)=24$, $b=15$ and $2b+1=31$ prime.
+Thus $M(45)=675$ and $S(45)=1395$. The value $1225$ printed for
+$M(45)$ in \cite[Comments]{K} belongs to $n=35$, as the original
+table in \cite{B} shows. In fact $\varphi(1225)=840$ and
+$\gcd(1225,840)=35$.
+
+\paragraph{Lean declarations.}
+With the \href{https://github.com/lefttosolve2/open-math-agents/blob/a7cf1a4cc12b7abc4eea111468dfadb91fec943d/statements/oeis-a129598.lean#L27-L37}{sequence definitions}
+of \cite{prior}, \href{https://github.com/lefttosolve2/open-math-agents/blob/a7cf1a4cc12b7abc4eea111468dfadb91fec943d/proofs/oeis-a129598.lean#L108-L307}{\texttt{OMA.A129598Proof.main}}
+proves divisibility for $n>1$, taking the infimum of an empty set of
+natural numbers to be zero. The Lean theorem
+\href{https://github.com/the-omega-institute/trureturing/blob/a1d32b5d070bb55525b43c169cf95a3546cf72f4/D5/S3/Factorization/KarttunenLeastTotientPreimage.lean}{\texttt{KarttunenLeastTotientPreimage.result}}
+also proves existence and leastness for $n>1$. Its proof excludes extra
+primes from the minimum by removing one at a time. Together with the
+identity $g(uv)=u g(v)$ for positive $u,v$ with every prime of $u$
+dividing $v$, this already implies the minimum formula.
+The bijection, the explicit minima and the sharp bound are proved here
+in writing.
+
+\begin{thebibliography}{9}
+\bibitem{B} C. G. Bower, \href{https://oeis.org/A050399/internal}{OEIS A050399},
+revision 23, Name, Data and Comments (R. G. Wilson v, 27 February 2014).
+See also \href{https://oeis.org/history?seq=A050399&start=20}{revision 1}, Data.
+\bibitem{K} A. Karttunen, \href{https://oeis.org/A129598/internal}{OEIS A129598},
+revision 17, Name, Comments and Formula.
+\bibitem{T} G. Teofilatto, \href{https://oeis.org/A111089/internal}{OEIS A111089},
+revision 14, Name.
+\bibitem{V} F. Vrabec, \href{https://oeis.org/A109395/internal}{OEIS A109395},
+revision 41, Comments and Formula.
+\bibitem{W} D. W. Wilson, \href{https://oeis.org/A009195/internal}{OEIS A009195},
+revision 51, Formula by A. Karttunen, 4 May 2017.
+\bibitem{L} LODA, \href{https://github.com/loda-lang/loda-programs/blob/0a0856c24255e197c41a9935bff0c24a3f0e72a5/programs/oeis/050/A050399.asm#L4-L8}{\texttt{A050399.asm}}
+and \href{https://github.com/loda-lang/loda-programs/blob/0a0856c24255e197c41a9935bff0c24a3f0e72a5/programs/oeis/109/A109395.asm#L4-L7}{\texttt{A109395.asm}},
+11 March 2021. See also S. Strandgaard's
+\href{https://github.com/loda-lang/loda-programs/blob/a03726918e5246535951ca77f92a55b824b9e251/oeis/050/A050399.asm#L2-L9}{version of 1 January 2023}.
+\bibitem{S} jonmaiga, Sequence Machine,
+\href{https://github.com/jonmaiga/sequence-machine-data/blob/e337636493f7db641b38e5defc8559440cd372a8/oeis/A050/A050399.programs.json#L5-L7}{\texttt{A050399.programs.json}},
+lines 5--7 (index $n-1$), archived 6 March 2023.
+\bibitem{prior} ishaanko, Left to Solve,
+\href{https://github.com/lefttosolve2/open-math-agents/blob/a7cf1a4cc12b7abc4eea111468dfadb91fec943d/proofs/oeis-a129598.lean#L5-L307}{\texttt{proofs/oeis-a129598.lean}},
+29 November 2026.
+\bibitem{ELP} P. Erd\H{o}s, F. Luca and C. Pomerance,
+\href{https://math.dartmouth.edu/~carlp/PDF/gcdnphin14.pdf}{\emph{On the proportion of numbers coprime to a given integer}},
+manuscript of 29 December 2006. Published in \emph{Anatomy of Integers}
+(2008), 47--64, \href{https://doi.org/10.1090/crmp/046/03}{doi:10.1090/crmp/046/03}.
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

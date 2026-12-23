@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 62806,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "e807971ece6329419b3a67f756f0f7a9a4fca0b79d2271f99d30efb9b3a95db3",
+      "sha256": "e807971ece6329419b3a67f756f0f7a9a4fca0b79d2271f99d30efb9b3a95db3"
+    },
+    "source": {
+      "bytes": 7281,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "e19027a612af6b4157826e0f02b18355d4cc0a72c03be5f6fce9489cfe6a2ac0",
+      "sha256": "e19027a612af6b4157826e0f02b18355d4cc0a72c03be5f6fce9489cfe6a2ac0"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "By classifying the positive solutions of gcd(m, φ(m)) = n for Euler's totient φ, we extend ishaanko's divisibility result (29 November 2026, proofs/oeis-a129598.lean, lines 108–307) on Karttunen's Conjecture 2 (OEIS A129598, revision 17, Comments). The least solution is M = nb, where b = n/gcd(n, φ(n)), as recorded by LODA and Sequence Machine. For n > 1 with an odd prime factor, the second solution is at least 2M + n, with equality exactly when 2b + 1 is prime. For powers of two greater than one, the second solution is 3n.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 1,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "a1d32b5d070bb55525b43c169cf95a3546cf72f4",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/a1d32b5d070bb55525b43c169cf95a3546cf72f4/D5/S3/Factorization/KarttunenLeastTotientPreimage.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 62806,
+      "sha256": "e807971ece6329419b3a67f756f0f7a9a4fca0b79d2271f99d30efb9b3a95db3",
+      "url": "/api/v1/collected-papers/oeis-a129598-karttunen-least-totient-preimage/files/pdf?version=1"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-23T14:04:55.430365747Z",
+    "record": "oeis-a129598-karttunen-least-totient-preimage",
+    "repository_name": "10.5281-zenodo.25569100-the-first-two-solutions-of-gcd-m-m-n-in-karttunen-s-divisibility-conjecture",
+    "source": {
+      "bytes": 7281,
+      "sha256": "e19027a612af6b4157826e0f02b18355d4cc0a72c03be5f6fce9489cfe6a2ac0",
+      "url": "/api/v1/collected-papers/oeis-a129598-karttunen-least-totient-preimage/files/source?version=1"
+    },
+    "title": "The first two solutions of gcd(m, φ(m)) = n in Karttunen's divisibility conjecture — An extension of ishaanko's result",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-23T14:04:55.430365747Z",
+        "revision": "1",
+        "version": 1,
+        "version_label": null
+      }
+    ],
+    "work": "oeis-a129598-karttunen-least-totient-preimage"
+  }
+}

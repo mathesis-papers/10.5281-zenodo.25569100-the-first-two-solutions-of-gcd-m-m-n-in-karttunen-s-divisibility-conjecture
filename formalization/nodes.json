@@ -1,0 +1,115 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:oeis-a129598-karttunen-least-totient-preimage:1:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "a1d32b5d070bb55525b43c169cf95a3546cf72f4",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/a1d32b5d070bb55525b43c169cf95a3546cf72f4/D5/S3/Factorization/KarttunenLeastTotientPreimage.lean"
+      },
+      "lineage": "collected:oeis-a129598-karttunen-least-totient-preimage:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "oeis-a129598-karttunen-least-totient-preimage",
+      "scope": "in_scope",
+      "statement": "Let $n$ be a positive integer, let $\\varphi$ be Euler's totient and put\n$b=n/\\gcd(n,\\varphi(n))$. Call a positive integer $r$ allowed if\n$\\gcd(r,n\\varphi(n)\\varphi(r))=1$. The allowed integers correspond bijectively to the positive\nsolutions of $\\gcd(m,\\varphi(m))=n$ by\n\\begin{equation}\n m(r)=\\frac{nbr}{\\gcd(b,\\varphi(r))}.\n\\end{equation}\nThe inverse sends $m$ to the product of the distinct primes dividing $m$\nbut not $n$. If $s$ is a proper positive divisor of an allowed $r$, then\n$s$ is allowed and $m(s)<m(r)$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "The first two solutions of gcd(m, φ(m)) = n in Karttunen's divisibility conjecture — An extension of ishaanko's result",
+      "toolchain": null,
+      "version": 1,
+      "work": "oeis-a129598-karttunen-least-totient-preimage"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:oeis-a129598-karttunen-least-totient-preimage:1:s2",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "a1d32b5d070bb55525b43c169cf95a3546cf72f4",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/a1d32b5d070bb55525b43c169cf95a3546cf72f4/D5/S3/Factorization/KarttunenLeastTotientPreimage.lean"
+      },
+      "lineage": "collected:oeis-a129598-karttunen-least-totient-preimage:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "oeis-a129598-karttunen-least-totient-preimage",
+      "scope": "in_scope",
+      "statement": "For any positive integer $n$, the least positive $m$ with\n$\\gcd(m,\\varphi(m))=n$, where $\\varphi$ is Euler's totient, is\n\\[\n M(n)=\\frac{n^2}{\\gcd(n,\\varphi(n))}\\le n^2.\n\\]\nFor $n>1$, $nP(n)\\mid M(n)$, where $P(n)$ is the largest prime divisor of $n$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "The first two solutions of gcd(m, φ(m)) = n in Karttunen's divisibility conjecture — An extension of ishaanko's result",
+      "toolchain": null,
+      "version": 1,
+      "work": "oeis-a129598-karttunen-least-totient-preimage"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:oeis-a129598-karttunen-least-totient-preimage:1:s3",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "a1d32b5d070bb55525b43c169cf95a3546cf72f4",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/a1d32b5d070bb55525b43c169cf95a3546cf72f4/D5/S3/Factorization/KarttunenLeastTotientPreimage.lean"
+      },
+      "lineage": "collected:oeis-a129598-karttunen-least-totient-preimage:s3",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "oeis-a129598-karttunen-least-totient-preimage",
+      "scope": "in_scope",
+      "statement": "Let $n>1$ be an integer, let $\\varphi$ denote Euler's totient and put\n$b=n/\\gcd(n,\\varphi(n))$. The second smallest positive solution $S(n)$\nof $\\gcd(m,\\varphi(m))=n$ exists and equals\n\\[\n S(n)=nb\\min_{\\substack{q\\ {\\rm prime}\\\\q\\nmid n\\varphi(n)}}\n               \\frac{q}{\\gcd(b,q-1)}.\n\\]\nIf $n$ is a power of two, then $S(n)=3n$. Otherwise\n$S(n)\\ge n(2b+1)$, with equality if and only if $2b+1$ is prime.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "The first two solutions of gcd(m, φ(m)) = n in Karttunen's divisibility conjecture — An extension of ishaanko's result",
+      "toolchain": null,
+      "version": 1,
+      "work": "oeis-a129598-karttunen-least-totient-preimage"
+    }
+  ]
+}

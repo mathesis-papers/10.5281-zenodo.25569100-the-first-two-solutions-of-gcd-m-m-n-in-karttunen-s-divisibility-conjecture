@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "The first two solutions of gcd(m, φ(m)) = n in Karttunen's divisibility conjecture — An extension of ishaanko's result"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-23"
+version: "1"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/oeis-a129598-karttunen-least-totient-preimage?version=1"
+license: "CC-BY-4.0"
