@@ -5,13 +5,15 @@
 By classifying the positive solutions of gcd(m, φ(m)) = n for Euler's totient φ, we extend ishaanko's divisibility result (29 November 2026, proofs/oeis-a129598.lean, lines 108–307) on Karttunen's Conjecture 2 (OEIS A129598, revision 17, Comments). The least solution is M = nb, where b = n/gcd(n, φ(n)), as recorded by LODA and Sequence Machine. For n > 1 with an odd prime factor, the second solution is at least 2M + n, with equality exactly when 2b + 1 is prime. For powers of two greater than one, the second solution is 3n.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25569101](https://doi.org/10.5281/zenodo.25569101)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25569100](https://doi.org/10.5281/zenodo.25569100)
 - License: CC-BY-4.0
 - Version: 1
 - Mathesis record: [oeis-a129598-karttunen-least-totient-preimage](https://mathesis-omega-research.apps.chrono-ai.fun/papers/oeis-a129598-karttunen-least-totient-preimage?version=1)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). The first two solutions of gcd(m, φ(m)) = n in Karttunen's divisibility conjecture — An extension of ishaanko's result. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/oeis-a129598-karttunen-least-totient-preimage?version=1
+Haobo Ma, Wenlin Zhang (2026). The first two solutions of gcd(m, φ(m)) = n in Karttunen's divisibility conjecture — An extension of ishaanko's result. Mathesis, version 1. https://doi.org/10.5281/zenodo.25569101
 
 ## Statement progress
 
